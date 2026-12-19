@@ -1,0 +1,8 @@
+path: /kaggle/working/PackAugment/augmented_dataset
+train: train/images
+val: /kaggle/input/datasets/bobbasribhavya/gen-ai-project/valid/images
+test: /kaggle/input/datasets/bobbasribhavya/gen-ai-project/test/images
+nc: 2
+names:
+- damaged
+- no damaged

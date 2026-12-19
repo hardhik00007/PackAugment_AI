@@ -1,0 +1,56 @@
+PackAugment AI - experiment bundle (v7)
+
+Primary dataset: Nani Package Detection v2
+Classes: damaged (0), no damaged (1)
+Detector: Ultralytics YOLO11n
+Image size: 640
+Main training epochs: 20
+Main random seed: 42
+
+Main comparison:
+- real_only: trained on original Nani training split
+- real_plus_synthetic: trained on original training images plus generated variants
+- Both models evaluated on the same original, unmodified Nani test split
+
+Low-data study:
+- RUN_LOW_DATA=True
+- Fractions requested: [0.1, 0.25, 0.5]
+- Each fraction compares real-only and real+synthetic using the same sampled real images.
+- Synthetic rows are matched by their source image so that synthetic data comes only from the selected real subset.
+- Validation and test splits remain the original untouched Nani splits.
+- Check low_data_comparison.csv; an empty file means not run/no results.
+
+Multi-seed study:
+- RUN_MULTI_SEED=False
+- Seeds configured: [42, 43, 44]
+- The main seed checkpoint is reused; additional seeds require extra training.
+- Check multi_seed_results.csv and multi_seed_summary.csv; empty files mean not run.
+
+Test-set tags:
+- test_image_tags_template.csv is a manual image-level annotation template.
+- Packaging categories: cardboard_box, poly_mailer, bag_wrapped, other.
+- Severity categories: low, medium, high; not_applicable for images without damaged objects.
+- These tags are evaluation metadata only; they do not change detector classes or original YOLO labels.
+- Tag evaluation runs only when TAGGED_TEST_CSV is set to a completed CSV.
+
+External evaluation:
+- EXTERNAL_DATA_YAML=None
+- If configured, both checkpoints are evaluated on its test split only, with no external training.
+- Requires exact class order: damaged (0), no damaged (1).
+
+Augmentation source-selection correction:
+- Damage and damage+lighting variants are generated only from source images containing at least one package labelled no damaged.
+- The selected undamaged package's whole-package bounding box is retained and its class is changed to damaged.
+- Lighting-only and packaging-appearance-proxy variants retain original labels.
+- Synthetic sources are taken from the training split only.
+
+Additional analyses:
+- Lighting stress test uses controlled transformed copies of original Nani test images; it is a synthetic perturbation test, not independent real-world data.
+- Ablation compares damage-only and lighting-only subsets with main experiments.
+
+Limitations:
+- Dataset is single-source and class-imbalanced.
+- Packaging transforms are appearance proxies, not physically accurate material replacement.
+- Synthetic damage masks and outputs require manual review. Approval is deliberately False by default.
+- Test-set tagging is image-level; it is not a new detector class or box-level severity label.
+- Do not claim cross-dataset generalization unless an external dataset evaluation was actually completed.

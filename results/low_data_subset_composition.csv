@@ -1,0 +1,13 @@
+fraction,signature,available_images,selected_images
+0.1,both_classes,7,1
+0.1,damaged_only,1406,141
+0.1,no_boxes,6,0
+0.1,no_damaged_only,260,26
+0.25,both_classes,7,2
+0.25,damaged_only,1406,352
+0.25,no_boxes,6,1
+0.25,no_damaged_only,260,65
+0.5,both_classes,7,4
+0.5,damaged_only,1406,703
+0.5,no_boxes,6,3
+0.5,no_damaged_only,260,130

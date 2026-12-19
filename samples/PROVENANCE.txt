@@ -1,0 +1,3 @@
+demo_damaged_illustration.jpg and demo_intact_box_photo.jpg: cropped input-image panels from user's V1 screenshots; demonstration only, not ground truth or a benchmark.
+demo_kaggle_procedural_preview.jpg: crop of saved procedural augmentation panel from Kaggle notebook cell 30. Synthetic demo only. Source dataset: Nani Package Detection v2 (CC BY 4.0).
+These examples may have been seen in training or earlier experiments; do not use as independent accuracy evidence.
